@@ -2,9 +2,12 @@
 #language-switcher select,
 #language-switcher-standalone select {
     width: auto;
+    max-width: 3rem;
     background-color: transparent;
     font-size: 28px;
     border: 0px solid;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+    overflow: hidden;
 
     /*remove arrow*/
     -webkit-appearance: none;

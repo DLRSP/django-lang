@@ -115,3 +115,16 @@ class NavLinkTemplateTests(TestCase):
             self.assertIn(f'<option value="{code}"', content)
         select_body = content.split("<select")[1].split("</select>")[0]
         self.assertNotIn("<li ", select_body)
+        # Nested markup inside <option> is invalid HTML and breaks native selects.
+        self.assertNotIn("<span", select_body)
+        # Compact chrome: flag glyph only — language names overflow mobile navbars.
+        for row in select_body.split("<option"):
+            if not row.lstrip().startswith("value="):
+                continue
+            label = row.split(">", 1)[-1].split("</option>", 1)[0].strip()
+            self.assertTrue(label, "option label must not be empty")
+            # No Latin language names (English/italiano/…) — emoji / regional indicators only.
+            self.assertFalse(
+                any(ch.isalpha() and ord(ch) < 0x0100 for ch in label),
+                msg=f"option label must be flag-only, got {label!r}",
+            )
